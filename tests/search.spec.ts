@@ -70,9 +70,9 @@ test.describe('Search', () => {
     await page.getByRole('combobox', { name: 'Languages' }).click();
 
     // select a value
-    const locator = page.getByText('Deutsch1');
+    const locator = page.getByText('Deutsch1', { exact: true });
     await locator.waitFor({ state: 'visible' });
-    await page.getByText('Deutsch1').click();
+    await page.getByText('Deutsch1', { exact: true }).click();
 
     // expect the levels select to contain the german levels only
     await page.getByRole('combobox', { name: 'Levels' }).click();
