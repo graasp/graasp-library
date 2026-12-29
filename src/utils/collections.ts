@@ -15,6 +15,13 @@ export function mapTags(collection: ItemOrSearchedItem) {
   const tags = [...unsortedTags];
   // sort in place. Can't use .toSorted() because it is a bit too new.
   // ref: https://github.com/graasp/graasp-library/issues/807
-  tags.sort((a, b) => (a > b ? 1 : -1));
+  // compare the names by code unit instead of using `localeCompare`, so the order
+  // is the same on the server and in every browser.
+  tags.sort((a, b) => {
+    if (a.name === b.name) {
+      return 0;
+    }
+    return a.name > b.name ? 1 : -1;
+  });
   return tags;
 }
