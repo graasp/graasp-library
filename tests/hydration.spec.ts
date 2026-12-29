@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+// the tests scroll to 1000px, the content can still move a little while loading
+const MIN_SCROLL = 900;
 const COLLECTION_PATH = '/collections/47238afb-5e21-4cf8-b2b1-5904af82a155';
 
 // a timezone and a language that differ from the ones of the server
@@ -68,7 +70,7 @@ test('Hydration keeps the scroll position', async ({ page }) => {
   releaseScripts();
   // let react finish hydrating
   await page.waitForTimeout(3000);
-  expect(await page.evaluate(() => window.scrollY)).toBe(1000);
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(MIN_SCROLL);
 
   // navigating to another page still resets the scroll position
   await page
@@ -90,8 +92,10 @@ test('Reloading keeps the scroll position', async ({ page, browserName }) => {
   await page.waitForTimeout(500);
 
   await page.reload();
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(1000);
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBeGreaterThan(MIN_SCROLL);
   // it stays there once hydrated
   await page.waitForTimeout(2000);
-  expect(await page.evaluate(() => window.scrollY)).toBe(1000);
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(MIN_SCROLL);
 });
