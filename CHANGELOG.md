@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.5.1](https://github.com/graasp/graasp-library/compare/v2.5.0...v2.5.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* resolve hydration errors and limit sentry replays ([#885](https://github.com/graasp/graasp-library/issues/885)) ([cd8b986](https://github.com/graasp/graasp-library/commit/cd8b98603e917ba2f890fc57bbae142369352405))
+
 ## [2.5.0](https://github.com/graasp/graasp-library/compare/v2.4.1...v2.5.0) (2026-01-12)
 
 
