@@ -14,15 +14,12 @@ import {
 } from '@mui/material';
 import Typography from '@mui/material/Typography';
 
-import {
-  PackedItem as SDKPackedItem,
-  formatDate,
-  getMimetype,
-} from '@graasp/sdk';
+import { PackedItem as SDKPackedItem, getMimetype } from '@graasp/sdk';
 
 import { useQuery } from '@tanstack/react-query';
 import { LinkComponent, createLink } from '@tanstack/react-router';
 
+import { useFormattedDate } from '~/hooks/useFormattedDate';
 import { PackedItem } from '~/openapi/client';
 import { m } from '~/paraglide/messages';
 
@@ -161,12 +158,9 @@ export const FileChildrenCard: React.FC<FileChildrenCardProps> = ({
 }) => {
   const theme = useTheme();
   const { name } = item;
+  const updatedAt = useFormattedDate(item.updatedAt, lang);
 
-  const subtext = item.updatedAt
-    ? m.SUMMARY_BROWSE_FILE_UPDATED({
-        date: formatDate(item.updatedAt, { locale: lang }),
-      })
-    : '...';
+  const subtext = m.SUMMARY_BROWSE_FILE_UPDATED({ date: updatedAt });
   const thumbnailUrl = item.thumbnails?.small;
   const thumbnail = thumbnailUrl ? (
     <Thumbnail

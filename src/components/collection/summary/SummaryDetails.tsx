@@ -2,9 +2,10 @@ import { ReactNode } from 'react';
 
 import { Grid, Skeleton, Stack, Typography } from '@mui/material';
 
-import { CCLicenseAdaptions, formatDate } from '@graasp/sdk';
+import { CCLicenseAdaptions } from '@graasp/sdk';
 
 import { Langs } from '~/config/constants';
+import { useFormattedDate } from '~/hooks/useFormattedDate';
 import { m } from '~/paraglide/messages';
 import { baseLocale, locales } from '~/paraglide/runtime';
 
@@ -23,6 +24,13 @@ type SummaryDetailsProps = {
   publishedRootItem?: Item;
   lang: string;
 };
+
+function FormattedDate({
+  date,
+  lang,
+}: Readonly<{ date: string; lang: string }>): ReactNode {
+  return useFormattedDate(date, lang);
+}
 
 export function SummaryDetails({
   lang,
@@ -57,7 +65,7 @@ export function SummaryDetails({
             </Typography>
             <Typography variant="body1" gutterBottom>
               {collection?.createdAt ? (
-                formatDate(collection.createdAt, { locale: lang })
+                <FormattedDate date={collection.createdAt} lang={lang} />
               ) : (
                 <Skeleton />
               )}
@@ -69,7 +77,7 @@ export function SummaryDetails({
             </Typography>
             <Typography variant="body1" gutterBottom>
               {collection?.updatedAt ? (
-                formatDate(collection.updatedAt, { locale: lang })
+                <FormattedDate date={collection.updatedAt} lang={lang} />
               ) : (
                 <Skeleton />
               )}

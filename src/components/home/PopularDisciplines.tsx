@@ -77,10 +77,12 @@ function DisciplineCard({
 
 const GRID_SIZE = { xs: 12, sm: 6, md: 4, lg: 3 };
 
+// `title` is a function: it has to be translated at render time, with the locale
+// of the current request, and not once when the module is loaded.
 const DISCIPLINES = [
   {
     icon: <CpuIcon size={ICON_SIZE} />,
-    title: m.POPULAR_DISCIPLINES_COMPUTER_SCIENCES(),
+    title: m.POPULAR_DISCIPLINES_COMPUTER_SCIENCES,
     disciplines: [
       'Technology',
       'Programmation',
@@ -91,37 +93,37 @@ const DISCIPLINES = [
   },
   {
     icon: <AtomIcon size={ICON_SIZE} />,
-    title: m.POPULAR_DISCIPLINES_PHYSICS(),
+    title: m.POPULAR_DISCIPLINES_PHYSICS,
     disciplines: ['Science', 'Physics', 'Physik'],
   },
   {
     icon: <MicroscopeIcon size={ICON_SIZE} />,
-    title: m.POPULAR_DISCIPLINES_BIOLOGY(),
+    title: m.POPULAR_DISCIPLINES_BIOLOGY,
     disciplines: ['Science', 'Biology', 'Biologie'],
   },
   {
     icon: <FlaskConicalIcon size={ICON_SIZE} />,
-    title: m.POPULAR_DISCIPLINES_LANGUAGES(),
+    title: m.POPULAR_DISCIPLINES_LANGUAGES,
     disciplines: ['English', 'Spanish'],
   },
   {
     icon: <UserSearchIcon size={ICON_SIZE} />,
-    title: m.POPULAR_DISCIPLINES_SOCIAL_SCIENCES(),
+    title: m.POPULAR_DISCIPLINES_SOCIAL_SCIENCES,
     disciplines: ['Psychology'],
   },
   {
     icon: <DivideIcon size={ICON_SIZE} />,
-    title: m.POPULAR_DISCIPLINES_MATHEMATICS(),
+    title: m.POPULAR_DISCIPLINES_MATHEMATICS,
     disciplines: ['Mathematics', 'Maths', 'math'],
   },
   {
     icon: <MountainSnowIcon size={ICON_SIZE} />,
-    title: m.POPULAR_DISCIPLINES_GEOGRAPHY(),
+    title: m.POPULAR_DISCIPLINES_GEOGRAPHY,
     disciplines: ['Geography'],
   },
   {
     icon: <VolleyballIcon size={ICON_SIZE} />,
-    title: m.POPULAR_DISCIPLINES_SPORT(),
+    title: m.POPULAR_DISCIPLINES_SPORT,
     disciplines: ['Sport'],
   },
 ];
@@ -138,10 +140,10 @@ export function PopularDisciplines() {
       </Typography>
       <Grid container spacing={{ xs: 2, sm: 3, md: 5 }} py={5}>
         {DISCIPLINES.slice(0, nbToShow).map(({ icon, title, disciplines }) => (
-          <Grid size={GRID_SIZE}>
+          <Grid key={title()} size={GRID_SIZE}>
             <DisciplineCard
               icon={icon}
-              title={title}
+              title={title()}
               disciplines={disciplines}
             />
           </Grid>

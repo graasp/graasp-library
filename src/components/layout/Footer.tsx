@@ -10,7 +10,7 @@ const Footer = () => {
         <Grid>
           <Typography variant="subtitle2">
             &copy;
-            {`${new Date().getFullYear()} Graasp Association`}
+            {`${new Date().getUTCFullYear()} Graasp Association`}
           </Typography>
         </Grid>
         <Grid data-testid="footer">
