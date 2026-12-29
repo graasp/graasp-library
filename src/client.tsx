@@ -21,10 +21,14 @@ Sentry.init({
   // of transactions for tracing.
   tracesSampleRate: 1.0,
 
-  // Capture Replay for 10% of all sessions,
-  // plus for 100% of sessions with an error.
-  replaysSessionSampleRate: 0.1,
-  replaysOnErrorSampleRate: 1.0,
+  // Drop hydration errors in the browser. Sentry's inbound filter discards the
+  // error event, but the replay it triggers is still sent and uses up the quota.
+  ignoreErrors: [/Minified React error #(418|423|425)\b/, /hydrat/i],
+
+  // Capture Replay for 1% of all sessions,
+  // plus for 10% of sessions with an error.
+  replaysSessionSampleRate: 0.01,
+  replaysOnErrorSampleRate: 0.1,
 
   // Setting this option to true will send default PII data to Sentry.
   // For example, automatic IP address collection on events
