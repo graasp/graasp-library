@@ -47,6 +47,9 @@ function KpiAnimated({
   title,
   symbol,
 }: Readonly<{ nb: number; symbol: string; title: string }>) {
+  // this component only renders in the browser: gsap is not usable on the server
+  gsap.registerPlugin(useGSAP, ScrollTrigger);
+
   const ref = useRef<HTMLSpanElement | null>(null);
   const container = useRef(null);
 
@@ -85,8 +88,6 @@ function KpiAnimated({
 }
 
 export function Kpi() {
-  gsap.registerPlugin(useGSAP, ScrollTrigger);
-
   return (
     <Stack direction="row" justifyContent="space-around">
       <ClientOnly
@@ -96,13 +97,13 @@ export function Kpi() {
       </ClientOnly>
 
       <ClientOnly
-        fallback={<KpiAtom nb={100} symbol="+" title={m.KPI_DISCIPLINES()} />}
+        fallback={<KpiAtom nb={100} symbol="+" title={m.KPI_PUBLISHERS()} />}
       >
         <KpiAnimated nb={100} symbol="+" title={m.KPI_PUBLISHERS()} />
       </ClientOnly>
 
       <ClientOnly
-        fallback={<KpiAtom nb={1000} symbol="+" title={m.KPI_DISCIPLINES()} />}
+        fallback={<KpiAtom nb={1000} symbol="+" title={m.KPI_COLLECTIONS()} />}
       >
         <KpiAnimated nb={1000} symbol="+" title={m.KPI_COLLECTIONS()} />
       </ClientOnly>

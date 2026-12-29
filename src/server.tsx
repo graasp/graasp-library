@@ -7,7 +7,6 @@ import {
 import { polyfill } from 'interweave-ssr';
 
 import { APP_VERSION } from './config/env';
-import { overwriteGetLocale } from './paraglide/runtime';
 import { paraglideMiddleware } from './paraglide/server';
 import { createRouter } from './router';
 
@@ -34,8 +33,10 @@ polyfill();
 export default createStartHandler({
   createRouter,
 })((event) =>
-  paraglideMiddleware(getWebRequest(), ({ locale }) => {
-    overwriteGetLocale(() => locale);
-    return Sentry.wrapStreamHandlerWithSentry(defaultStreamHandler(event));
-  }),
+  // the middleware makes `getLocale` return the locale of the current request.
+  // Do not use `overwriteGetLocale` on the server: it is global to the process,
+  // so concurrent requests would be rendered in each other's language.
+  paraglideMiddleware(getWebRequest(), () =>
+    Sentry.wrapStreamHandlerWithSentry(defaultStreamHandler(event)),
+  ),
 );

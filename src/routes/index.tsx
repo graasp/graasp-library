@@ -2,7 +2,10 @@ import { Box, Container, Stack } from '@mui/material';
 
 import { createFileRoute } from '@tanstack/react-router';
 
-import { FeaturedCollections } from '~/components/home/FeaturedCollections';
+import {
+  DEFAULT_NB_FEATURED_COLLECTIONS,
+  FeaturedCollections,
+} from '~/components/home/FeaturedCollections';
 import { HomeFooter } from '~/components/home/HomeFooter';
 import { Kpi } from '~/components/home/Kpi';
 import { LikedCollections } from '~/components/home/LikedCollections';
@@ -11,9 +14,21 @@ import { RecentPublished } from '~/components/home/RecentPublished';
 import { HomeHeader } from '~/components/layout/HomeHeader';
 import StyledBackgroundContainer from '~/components/layout/StyledBackgroundContainer';
 import StyledContainer from '~/components/layout/StyledContainer';
+import { getFeaturedCollectionsOptions } from '~/openapi/client/@tanstack/react-query.gen';
 import { m } from '~/paraglide/messages';
 
 export const Route = createFileRoute('/')({
+  loader: async ({ context }) => {
+    // Have the featured collections ready before the server render. If they suspend,
+    // the grid styles are only sent with the fallback and get discarded with it,
+    // which breaks the layout until hydration.
+    // `prefetchQuery` does not throw: errors are handled by the component.
+    await context.queryClient.prefetchQuery(
+      getFeaturedCollectionsOptions({
+        query: { limit: DEFAULT_NB_FEATURED_COLLECTIONS },
+      }),
+    );
+  },
   head: () => ({
     meta: [
       {

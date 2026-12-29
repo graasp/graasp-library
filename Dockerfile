@@ -7,7 +7,8 @@ WORKDIR /app
 
 # Install dependencies based on the preferred package manager
 COPY package.json pnpm-lock.yaml ./
-RUN npm install -g pnpm && pnpm install --frozen-lockfile
+RUN npm install -g --ignore-scripts pnpm@10.34.10
+RUN pnpm install --frozen-lockfile
 
 # -------------------------------------------------------
 # Rebuild the source code only when needed
@@ -32,7 +33,7 @@ ARG SENTRY_ORG
 ARG SENTRY_PROJECT
 
 # Install pnpm in the builder stage
-RUN npm install -g pnpm
+RUN npm install -g --ignore-scripts pnpm@10.34.10
 
 # Build the application
 RUN --mount=type=secret,id=SENTRY_AUTH_TOKEN,env=SENTRY_AUTH_TOKEN pnpm build

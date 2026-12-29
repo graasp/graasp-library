@@ -28,12 +28,13 @@ import { TagList } from '../common/Card/TagList';
 import { ButtonLink } from '../common/links/ButtonLink';
 
 const CARD_HEIGHT = 120;
+export const DEFAULT_NB_FEATURED_COLLECTIONS = 6;
 const GRID_SIZE = { xs: 12, sm: 6, md: 6, lg: 4, xl: 4 };
 
 export function FeaturedCollections() {
   const theme = useTheme();
   const isSmall = useMediaQuery(theme.breakpoints.down('sm'));
-  const minimalNbToShow = isSmall ? 3 : 6;
+  const minimalNbToShow = isSmall ? 3 : DEFAULT_NB_FEATURED_COLLECTIONS;
   const [nbToShow, setNbToShow] = useState(minimalNbToShow);
 
   return (
