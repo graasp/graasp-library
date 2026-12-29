@@ -50,3 +50,48 @@ test('Concurrent requests are rendered in their own language', async ({
     expect(html).toContain(title);
   }
 });
+
+test('Hydration keeps the scroll position', async ({ page }) => {
+  // hold the scripts back to be able to scroll before the hydration
+  let releaseScripts = () => {};
+  const scriptsReleased = new Promise<void>((resolve) => {
+    releaseScripts = resolve;
+  });
+  await page.route('**/assets/*.js', async (route) => {
+    await scriptsReleased;
+    await route.continue();
+  });
+
+  await page.goto('/', { waitUntil: 'commit' });
+  await expect(page.getByRole('link', { name: 'Start Here' })).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 1000));
+  releaseScripts();
+  // let react finish hydrating
+  await page.waitForTimeout(3000);
+  expect(await page.evaluate(() => window.scrollY)).toBe(1000);
+
+  // navigating to another page still resets the scroll position
+  await page
+    .getByRole('link', { name: 'Browse All Resources' })
+    .evaluate((link: HTMLElement) => link.click());
+  await page.waitForURL('**/search**');
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test('Reloading keeps the scroll position', async ({ page, browserName }) => {
+  test.skip(
+    browserName === 'firefox',
+    'The scroll position is not restored in Firefox',
+  );
+  await page.goto('/');
+  await page.waitForTimeout(2000);
+  await page.evaluate(() => window.scrollTo(0, 1000));
+  // the router saves the scroll position with a delay
+  await page.waitForTimeout(500);
+
+  await page.reload();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(1000);
+  // it stays there once hydrated
+  await page.waitForTimeout(2000);
+  expect(await page.evaluate(() => window.scrollY)).toBe(1000);
+});
